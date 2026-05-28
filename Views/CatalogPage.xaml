@@ -1,0 +1,78 @@
+<Page x:Class="ReadWriteApp.Views.CatalogPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Каталог книг" Background="#F5F0EB">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Каталог книг" FontSize="20" FontWeight="Bold"
+                   Margin="0,0,0,16"/>
+
+        <!-- Панель фильтров -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+            <TextBox x:Name="txtSearch" Width="220" Height="34" Padding="8,6"
+                     FontSize="13" BorderBrush="#CCC" BorderThickness="1"
+                     TextChanged="txtSearch_TextChanged"/>
+            <ComboBox x:Name="cbSort" Width="140" Height="34" Margin="12,0,0,0"
+                      FontSize="13" SelectionChanged="cbSort_SelectionChanged">
+                <ComboBoxItem Content="По названию" IsSelected="True"/>
+                <ComboBoxItem Content="По оценке"/>
+            </ComboBox>
+            <ListBox x:Name="lbGenres" Width="200" Height="34" Margin="12,0,0,0"
+                     SelectionMode="Multiple"
+                     SelectionChanged="lbGenres_SelectionChanged"/>
+        </StackPanel>
+
+        <!-- Сетка книг -->
+        <ScrollViewer Grid.Row="2">
+            <ItemsControl x:Name="icBooks">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Width="160" Height="240" Margin="8"
+                                Background="White" CornerRadius="10"
+                                Cursor="Hand" MouseLeftButtonUp="BookCard_Click">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="8" Opacity="0.08" ShadowDepth="2"/>
+                            </Border.Effect>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="130"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="#E8EFF7"
+                                        CornerRadius="10,10,0,0">
+                                    <TextBlock Text="📖" FontSize="40"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Row="1" Margin="8,6,8,4">
+                                    <TextBlock Text="{Binding Title}" FontWeight="Bold"
+                                               FontSize="12" TextWrapping="Wrap"
+                                               MaxHeight="36"/>
+                                    <TextBlock Text="{Binding Author.FullName}"
+                                               FontSize="11" Foreground="#888"
+                                               Margin="0,2,0,0"/>
+                                    <Button Content="+ В список" Height="26"
+                                            FontSize="11" Margin="0,4,0,0"
+                                            Background="#EEF4FB" Foreground="#4A90D9"
+                                            BorderThickness="0" Cursor="Hand"
+                                            Tag="{Binding Id}"
+                                            Click="AddToList_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>

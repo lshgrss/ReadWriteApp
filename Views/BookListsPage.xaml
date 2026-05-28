@@ -1,0 +1,86 @@
+<Page x:Class="ReadWriteApp.Views.BookListsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Мои списки" Background="#F5F0EB">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Вкладки списков -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+            <Button x:Name="btnAbandoned" Content="Заброшено" Tag="0"
+                    Click="btnTab_Click" Margin="0,0,8,0"
+                    Background="#E0E0E0" Foreground="#333"
+                    BorderThickness="0" Padding="14,8" Cursor="Hand"/>
+            <Button x:Name="btnPlanned" Content="В планах" Tag="1"
+                    Click="btnTab_Click" Margin="0,0,8,0"
+                    Background="#E0E0E0" Foreground="#333"
+                    BorderThickness="0" Padding="14,8" Cursor="Hand"/>
+            <Button x:Name="btnReading" Content="Читаю" Tag="2"
+                    Click="btnTab_Click" Margin="0,0,8,0"
+                    Background="#4A90D9" Foreground="White"
+                    BorderThickness="0" Padding="14,8" Cursor="Hand"/>
+            <Button x:Name="btnFinished" Content="Прочитано" Tag="3"
+                    Click="btnTab_Click"
+                    Background="#E0E0E0" Foreground="#333"
+                    BorderThickness="0" Padding="14,8" Cursor="Hand"/>
+        </StackPanel>
+
+        <!-- Фильтры -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+            <TextBox x:Name="txtSearch" Width="200" Height="32" Padding="8,4"
+                     BorderBrush="#CCC" BorderThickness="1"
+                     Text="" TextChanged="txtSearch_TextChanged"/>
+            <ComboBox x:Name="cbSort" Width="130" Height="32" Margin="10,0,0,0"
+                      SelectionChanged="cbSort_SelectionChanged">
+                <ComboBoxItem Content="По названию" IsSelected="True"/>
+                <ComboBoxItem Content="По оценке"/>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Сетка книг -->
+        <ScrollViewer Grid.Row="2">
+            <ItemsControl x:Name="icBooks">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Width="160" Height="250" Margin="8"
+                                Background="White" CornerRadius="10">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="130"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Image Grid.Row="0" Source="{Binding Book.CoverPath}"
+                                       Stretch="UniformToFill"/>
+                                <StackPanel Grid.Row="1" Margin="8,6,8,4">
+                                    <TextBlock Text="{Binding Book.Title}"
+                                               FontWeight="Bold" FontSize="12"
+                                               TextWrapping="Wrap" MaxHeight="32"/>
+                                    <TextBlock Text="{Binding Book.Author.FullName}"
+                                               FontSize="11" Foreground="#888"/>
+                                    <ComboBox x:Name="cbMoveList" Margin="0,4,0,0"
+                                              Height="26" FontSize="11"
+                                              Tag="{Binding Book.Id}"
+                                              SelectionChanged="cbMoveList_SelectionChanged">
+                                        <ComboBoxItem Content="Заброшено" Tag="0"/>
+                                        <ComboBoxItem Content="В планах" Tag="1"/>
+                                        <ComboBoxItem Content="Читаю" Tag="2"/>
+                                        <ComboBoxItem Content="Прочитано" Tag="3"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>

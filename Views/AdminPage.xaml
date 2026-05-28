@@ -1,0 +1,108 @@
+<Page x:Class="ReadWriteApp.Views.AdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Администрирование" Background="#F5F0EB">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Табы разделов -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+            <Button Content="Жалобы" Tag="complaints"
+                    Background="#4A90D9" Foreground="White"
+                    BorderThickness="0" Padding="14,8" Cursor="Hand"
+                    Click="btnSection_Click" Margin="0,0,8,0"/>
+            <Button Content="Апелляции" Tag="appeals"
+                    Background="#E0E0E0" Foreground="#333"
+                    BorderThickness="0" Padding="14,8" Cursor="Hand"
+                    Click="btnSection_Click" Margin="0,0,8,0"/>
+            <Button Content="Заявки на автора" Tag="authorrequests"
+                    Background="#E0E0E0" Foreground="#333"
+                    BorderThickness="0" Padding="14,8" Cursor="Hand"
+                    Click="btnSection_Click" Margin="0,0,8,0"/>
+            <Button Content="Пользователи" Tag="users"
+                    Background="#E0E0E0" Foreground="#333"
+                    BorderThickness="0" Padding="14,8" Cursor="Hand"
+                    Click="btnSection_Click"/>
+        </StackPanel>
+
+        <!-- Контент секций -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel>
+                <!-- Жалобы -->
+                <ItemsControl x:Name="icComplaints">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="White" CornerRadius="8"
+                                    Padding="16" Margin="0,0,0,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Reporter.FullName}"
+                                                   FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Reason}"
+                                                   TextWrapping="Wrap" Foreground="#555"
+                                                   Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal"
+                                                VerticalAlignment="Center">
+                                        <Button Content="✓ Принять" Tag="{Binding Id}"
+                                                Background="#4CAF50" Foreground="White"
+                                                BorderThickness="0" Padding="12,6"
+                                                Cursor="Hand" Click="btnApproveComplaint_Click"/>
+                                        <Button Content="✗ Отклонить" Tag="{Binding Id}"
+                                                Background="#F44336" Foreground="White"
+                                                BorderThickness="0" Padding="12,6"
+                                                Cursor="Hand" Margin="8,0,0,0"
+                                                Click="btnRejectComplaint_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Заявки на автора -->
+                <ItemsControl x:Name="icAuthorRequests">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="White" CornerRadius="8"
+                                    Padding="16" Margin="0,0,0,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding User.FullName}"
+                                                   FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding User.Email}"
+                                                   Foreground="#888"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal"
+                                                VerticalAlignment="Center">
+                                        <Button Content="✓ Принять" Tag="{Binding Id}"
+                                                Background="#4CAF50" Foreground="White"
+                                                BorderThickness="0" Padding="12,6"
+                                                Cursor="Hand"
+                                                Click="btnApproveAuthor_Click"/>
+                                        <Button Content="✗ Отклонить" Tag="{Binding Id}"
+                                                Background="#F44336" Foreground="White"
+                                                BorderThickness="0" Padding="12,6"
+                                                Cursor="Hand" Margin="8,0,0,0"
+                                                Click="btnRejectAuthor_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
